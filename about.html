@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700&family=Space+Grotesk:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="about.css">
-<link rel="stylesheet" href="certification-gallery.css?v=single">
+<link rel="stylesheet" href="certification-gallery.css?v=fixed">
 </head>
 <body class="intro">
 
@@ -315,9 +315,6 @@
             <span class="credential-position" role="status" aria-atomic="true">1 / 24</span>
             <button type="button" data-page="next" aria-label="Next certificate" aria-controls="credential-track">Next</button>
           </div>
-          <label class="credential-size">Frame size
-            <input type="range" min="55" max="100" step="5" value="75" aria-controls="credential-track" aria-valuetext="75%">
-          </label>
         </div>
       </div>
     </section>
@@ -366,7 +363,7 @@
 </main>
 
 <script src="nav.js"></script>
-<script src="certification-gallery.js?v=single"></script>
+<script src="certification-gallery.js?v=fixed"></script>
 <script>
 (() => {
   requestAnimationFrame(() => document.body.classList.remove('intro'));

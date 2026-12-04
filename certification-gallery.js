@@ -8,7 +8,6 @@
   const previous = controls.querySelector('[data-page="previous"]');
   const next = controls.querySelector('[data-page="next"]');
   const position = controls.querySelector('.credential-position');
-  const size = controls.querySelector('input[type="range"]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const last = cards.length - 1;
   let current = 0;
@@ -53,13 +52,6 @@
     if (nearest !== current) select(nearest);
   }, { passive: true });
 
-  size.addEventListener('input', () => {
-    const scale = Number(size.value) / 75;
-    section.style.setProperty('--frame-width', 26 * scale + 'rem');
-    section.style.setProperty('--frame-share', Math.min(100, 92 * scale) + '%');
-    size.setAttribute('aria-valuetext', size.value + '%');
-    goTo(current, false);
-  });
   new ResizeObserver(() => {
     const nextWidth = track.getBoundingClientRect().width;
     if (nextWidth !== width) {
