@@ -1,11 +1,9 @@
-.about-left { min-width: 0; }
-
 .credential-section {
+  grid-column: 1 / -1;
+  width: 100%;
   min-width: 0;
   scroll-margin-top: 5rem;
 }
-
-.about-left .credential-section { margin-top: 2rem; }
 
 .credential-section h2 {
   margin: 0 0 .8rem;
@@ -15,9 +13,8 @@
 
 .credential-gallery {
   box-sizing: border-box;
-  width: min(var(--frame-size, 75%), var(--frame-limit, 22rem));
-  min-width: min(100%, 11rem);
-  padding: .75rem;
+  width: 100%;
+  padding: clamp(.65rem, 1.2vw, 1rem);
   border: 1px solid rgba(182, 183, 252, .32);
   border-radius: 1rem;
   background: linear-gradient(145deg, #312143, #170e24 80%);
@@ -25,10 +22,13 @@
 }
 
 .credential-track {
+  position: relative;
   display: flex;
+  align-items: stretch;
+  gap: .75rem;
   width: 100%;
   margin: 0 auto;
-  padding: 0;
+  padding: 0 0 .4rem;
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -38,15 +38,19 @@
 }
 
 .credential-slide {
-  flex: 0 0 100%;
+  flex: 0 0 min(var(--card-width, 11.5rem), var(--card-share, 46%));
   min-width: 0;
   scroll-snap-align: start;
+  border: 1px solid rgba(182, 183, 252, .23);
+  border-radius: .6rem;
+  background: #23172e;
 }
 
 .credential-entry {
   display: flex;
   flex-direction: column;
-  padding: .25rem;
+  height: 100%;
+  padding: .45rem;
   color: inherit;
   text-decoration: none;
 }
@@ -56,7 +60,7 @@
   place-items: center;
   aspect-ratio: 22 / 17;
   overflow: hidden;
-  border-radius: .4rem;
+  border-radius: .28rem;
   background: #fff;
 }
 
@@ -69,14 +73,18 @@
 
 .credential-meta {
   margin-top: .6rem;
-  font: 500 .8125rem/1.45 "JetBrains Mono", monospace;
+  font: 500 .8125rem/1.35 "JetBrains Mono", monospace;
   color: #c9c3e4;
 }
 
 .credential-title {
   margin: .3rem 0;
-  font: 700 1.125rem/1.25 "Space Grotesk", Inter, sans-serif;
+  font: 700 1rem/1.25 "Space Grotesk", Inter, sans-serif;
   overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .credential-open, .credential-other a {
@@ -85,7 +93,7 @@
   text-underline-offset: .2em;
 }
 
-.credential-open { font-size: .875rem; }
+.credential-open { margin-top: auto; padding-top: .25rem; font-size: .875rem; }
 .credential-entry:hover .credential-open { color: white; }
 .credential-section :focus-visible { outline: 2px solid #f4cbea; outline-offset: 2px; }
 .credential-entry:focus-visible { outline-offset: -2px; }
@@ -123,3 +131,16 @@
 .credential-size { min-height: 2.75rem; color: #dbd5e8; font-size: .875rem; }
 .credential-size input { width: 4.25rem; height: 2rem; accent-color: #c7b6ff; cursor: pointer; }
 .credential-other { margin-top: .75rem; font-size: .875rem; }
+
+@media (max-width: 480px) {
+  .credential-controls { gap: .25rem; }
+  .credential-paging { gap: .25rem; }
+  .credential-paging button { padding-inline: .35rem; }
+  .credential-size {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .credential-size input { height: 1.25rem; width: 4rem; }
+}

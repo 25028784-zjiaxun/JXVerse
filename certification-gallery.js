@@ -3,72 +3,86 @@
   if (!gallery) return;
 
   const track = gallery.querySelector('.credential-track');
-  const entries = Array.from(track.querySelectorAll('.credential-entry'));
+  const cards = Array.from(track.children);
   const controls = gallery.querySelector('.credential-controls');
   const previous = controls.querySelector('[data-page="previous"]');
   const next = controls.querySelector('[data-page="next"]');
   const position = controls.querySelector('.credential-position');
   const size = controls.querySelector('input[type="range"]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const last = entries.length - 1;
-  let current = 0;
   let destination = null;
 
-  function showPosition(index) {
-    current = index;
-    previous.disabled = index === 0;
-    next.disabled = index === last;
-    const label = (index + 1) + ' / ' + entries.length;
+  function maxScroll() {
+    return Math.max(0, track.scrollWidth - track.clientWidth);
+  }
+
+  function update() {
+    const left = track.scrollLeft;
+    const right = left + track.clientWidth;
+    const visible = cards.filter(card =>
+      card.offsetLeft + card.offsetWidth > left + 2 && card.offsetLeft < right - 2
+    );
+    if (!visible.length) return;
+    const first = cards.indexOf(visible[0]) + 1;
+    const last = first + visible.length - 1;
+    const label = (first === last ? first : first + '–' + last) + ' / ' + cards.length;
     if (position.textContent !== label) position.textContent = label;
-    entries.forEach((entry, i) => { entry.tabIndex = i === index ? 0 : -1; });
+    previous.disabled = left <= 1;
+    next.disabled = left >= maxScroll() - 1;
+    if (Math.abs(left - destination) < 2) destination = null;
   }
 
-  function goTo(index, moveFocus = false) {
-    index = Math.max(0, Math.min(index, last));
-    destination = index;
-    showPosition(index);
-    if (moveFocus) entries[index].focus({ preventScroll: true });
-    track.scrollTo({
-      left: entries[index].parentElement.offsetLeft - entries[0].parentElement.offsetLeft,
-      behavior: reducedMotion.matches ? 'instant' : 'smooth'
-    });
+  function slideTo(left, animate = true) {
+    destination = Math.max(0, Math.min(maxScroll(), left));
+    track.scrollTo({ left: destination, behavior: animate && !reducedMotion.matches ? 'smooth' : 'instant' });
   }
 
-  previous.addEventListener('click', () => goTo(current - 1));
-  next.addEventListener('click', () => goTo(current + 1));
+  function advance(direction, byPage) {
+    const stride = cards[1].offsetLeft - cards[0].offsetLeft;
+    const count = byPage ? Math.max(1, Math.floor((track.clientWidth + stride - cards[0].offsetWidth) / stride)) : 1;
+    const from = (destination ?? track.scrollLeft) / stride;
+    const index = direction > 0 ? Math.floor(from + .01) + count : Math.ceil(from - .01) - count;
+    slideTo(index * stride);
+  }
+
+  previous.addEventListener('click', () => advance(-1, true));
+  next.addEventListener('click', () => advance(1, true));
   track.addEventListener('keydown', event => {
-    const targets = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: last };
-    if (!Object.hasOwn(targets, event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const key = event.key;
+    if (!['Home', 'End', 'ArrowLeft', 'ArrowRight'].includes(key)) return;
     event.preventDefault();
-    goTo(targets[event.key], event.target !== track);
+    const focused = cards.indexOf(event.target.closest('.credential-slide'));
+    if (focused >= 0) {
+      let index = focused + (key === 'ArrowLeft' ? -1 : 1);
+      if (key === 'Home') index = 0;
+      if (key === 'End') index = cards.length - 1;
+      const card = cards[Math.max(0, Math.min(cards.length - 1, index))];
+      card.querySelector('a').focus({ preventScroll: true });
+      slideTo(card.offsetLeft);
+    } else if (key === 'Home' || key === 'End') {
+      slideTo(key === 'Home' ? 0 : maxScroll());
+    } else {
+      advance(key === 'ArrowLeft' ? -1 : 1, false);
+    }
   });
 
-  // A touch, wheel, or scrollbar gesture takes control of an in-flight button animation.
-  for (const type of ['pointerdown', 'wheel']) {
+  for (const type of ['pointerdown', 'wheel', 'focusin']) {
     track.addEventListener(type, () => { destination = null; }, { passive: true });
   }
-  track.addEventListener('scroll', () => {
-    const width = track.getBoundingClientRect().width;
-    if (!width) return;
-    const index = Math.max(0, Math.min(last, Math.round(track.scrollLeft / width)));
-    if (destination !== null && Math.abs(track.scrollLeft - destination * width) > 1) return;
-    destination = null;
-    if (index !== current) showPosition(index);
-  }, { passive: true });
-
-  // Keep the selected certificate centered as the frame or the viewport changes size.
-  function alignCurrent() {
-    destination = null;
-    track.scrollTo({ left: entries[current].parentElement.offsetLeft - entries[0].parentElement.offsetLeft, behavior: 'instant' });
-  }
+  track.addEventListener('scroll', update, { passive: true });
   size.addEventListener('input', () => {
-    const percentage = size.value + '%';
-    gallery.style.setProperty('--frame-size', percentage);
-    gallery.style.setProperty('--frame-limit', (22 * Number(size.value) / 75) + 'rem');
-    size.setAttribute('aria-valuetext', percentage);
-    alignCurrent();
+    const first = cards.find(card => card.offsetLeft + card.offsetWidth / 2 >= track.scrollLeft) || cards[0];
+    const atEnd = track.scrollLeft >= maxScroll() - 1;
+    const scale = Number(size.value) / 75;
+    gallery.style.setProperty('--card-width', 11.5 * scale + 'rem');
+    gallery.style.setProperty('--card-share', 46 * scale + '%');
+    size.setAttribute('aria-valuetext', size.value + '%');
+    slideTo(atEnd ? maxScroll() : first.offsetLeft, false);
+    update();
   });
-  new ResizeObserver(alignCurrent).observe(track);
-  showPosition(0);
+
   controls.hidden = false;
+  new ResizeObserver(update).observe(track);
+  update();
 })();
