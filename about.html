@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700&family=Space+Grotesk:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="certification-gallery.css">
 </head>
 <body class="intro">
 
@@ -150,67 +151,219 @@
     </div>
   </section>
 
-  <!-- Band 3: 3 dark-nebula iridescent cosmic Certification plates -->
-  <section class="band certs-band" aria-label="Certifications">
-    <div class="horizon" aria-hidden="true"></div>
-    <div class="band-meta">
-      <h2 class="mono-tag">03&nbsp;&nbsp;//&nbsp;&nbsp;CERTIFICATIONS</h2>
-      <a class="view-all" href="projects.html?category=certifications">View all in Projects ↗</a>
-    </div>
-
-    <div class="certs-grid">
-      <a class="cert-plate" href="projects.html?category=certifications" style="--accent:#B6B7FC;--glow:#5B4A9E">
-        <div class="plate-glow" aria-hidden="true"></div>
-        <svg class="plate-arc" viewBox="0 0 160 160" fill="none" aria-hidden="true">
-          <circle cx="136" cy="24" r="92" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-          <circle cx="136" cy="24" r="64" stroke="currentColor" stroke-opacity="0.12" stroke-width="0.8" stroke-dasharray="4 6"/>
-        </svg>
-        <span class="plate-num">01&nbsp;&nbsp;//&nbsp;&nbsp;CREDENTIAL 01</span>
-        <div class="plate-foot">
-          <div>
-            <h3>Certificate 01</h3>
-            <p>Issuing Organisation · Year</p>
+    <section class="credential-section" id="certifications" aria-labelledby="credential-heading">
+      <h2 id="credential-heading">Certifications</h2>
+      <div class="credential-gallery">
+        <ol class="credential-track" id="credential-track" tabindex="0" aria-label="Certificate gallery">
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/CertificateOfCompletion_Unit%20Testing%20in%20Python.pdf" aria-label="Open PDF for Unit Testing in Python">
+              <span class="credential-preview"><img src="certification/previews/unit-testing-in-python.webp" alt="" width="1056" height="816" loading="eager" decoding="async"></span>
+              <span class="credential-meta">LinkedIn Learning &middot; <time datetime="2026-11-11">Nov 2026</time></span>
+              <span class="credential-title">Unit Testing in Python</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/CertificateOfCompletion_Building%20a%20Website%20with%20Node.js%20and%20Express.js.pdf" aria-label="Open PDF for Building a Website with Node.js and Express.js">
+              <span class="credential-preview"><img src="certification/previews/building-a-website-with-node-js-and-express-js.webp" alt="" width="1056" height="816" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">LinkedIn Learning &middot; <time datetime="2026-08-07">Aug 2026</time></span>
+              <span class="credential-title">Building a Website with Node.js and Express.js</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/CertificateOfCompletion_Programming%20Foundations%20APIs%20and%20Web%20Services.pdf" aria-label="Open PDF for Programming Foundations: APIs and Web Services">
+              <span class="credential-preview"><img src="certification/previews/programming-foundations-apis-and-web-services.webp" alt="" width="1056" height="816" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">LinkedIn Learning &middot; <time datetime="2026-08-02">Aug 2026</time></span>
+              <span class="credential-title">Programming Foundations: APIs and Web Services</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/avpn-2-0-ai4eds%20%281%29.pdf" aria-label="Open PDF for AI Ethics &amp; Governance">
+              <span class="credential-preview"><img src="certification/previews/ai-ethics-governance.webp" alt="" width="1056" height="747" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">AI Singapore &middot; <time datetime="2026-07-29">Jul 2026</time></span>
+              <span class="credential-title">AI Ethics &amp; Governance</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/avpn-2-0-ai4eds.pdf" aria-label="Open PDF for AI for Essential Digital Skills">
+              <span class="credential-preview"><img src="certification/previews/ai-for-essential-digital-skills.webp" alt="" width="1056" height="747" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">AI Singapore &middot; <time datetime="2026-07-29">Jul 2026</time></span>
+              <span class="credential-title">AI for Essential Digital Skills</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/CertificateOfCompletion_JavaScript%20Web%20Form%20Programming.pdf" aria-label="Open PDF for JavaScript: Web Form Programming">
+              <span class="credential-preview"><img src="certification/previews/javascript-web-form-programming.webp" alt="" width="1056" height="816" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">LinkedIn Learning &middot; <time datetime="2026-07-21">Jul 2026</time></span>
+              <span class="credential-title">JavaScript: Web Form Programming</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/CertificateOfCompletion_Illustrator%202023%20Quick%20Start.pdf" aria-label="Open PDF for Illustrator 2023 Quick Start">
+              <span class="credential-preview"><img src="certification/previews/illustrator-2023-quick-start.webp" alt="" width="1056" height="816" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">LinkedIn Learning &middot; <time datetime="2026-06-13">Jun 2026</time></span>
+              <span class="credential-title">Illustrator 2023 Quick Start</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/CertificateOfCompletion_Learning%20Photoshop%202023.pdf" aria-label="Open PDF for Learning Photoshop (2023)">
+              <span class="credential-preview"><img src="certification/previews/learning-photoshop-2023.webp" alt="" width="1056" height="816" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">LinkedIn Learning &middot; <time datetime="2026-06-13">Jun 2026</time></span>
+              <span class="credential-title">Learning Photoshop (2023)</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/CertificateOfCompletion_Create%20a%20Quick%20Clean%20and%20Cheap%20Website%20with%20Bootstrap%20Templates.pdf" aria-label="Open PDF for Create a Quick, Clean, and Cheap Website with Bootstrap Templates">
+              <span class="credential-preview"><img src="certification/previews/create-a-quick-clean-and-cheap-website-with-bootstrap-templates.webp" alt="" width="1056" height="816" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">LinkedIn Learning &middot; <time datetime="2026-06-12">Jun 2026</time></span>
+              <span class="credential-title">Create a Quick, Clean, and Cheap Website with Bootstrap Templates</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/CertificateOfCompletion_Introduction%20to%20AI%20Ethics%20and%20Safety.pdf" aria-label="Open PDF for Introduction to AI Ethics and Safety">
+              <span class="credential-preview"><img src="certification/previews/introduction-to-ai-ethics-and-safety.webp" alt="" width="1056" height="816" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">LinkedIn Learning &middot; <time datetime="2026-06-03">Jun 2026</time></span>
+              <span class="credential-title">Introduction to AI Ethics and Safety</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/CertificateOfCompletion_JavaScript%20Enhancing%20the%20DOM.pdf" aria-label="Open PDF for JavaScript: Enhancing the DOM">
+              <span class="credential-preview"><img src="certification/previews/javascript-enhancing-the-dom.webp" alt="" width="1056" height="816" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">LinkedIn Learning &middot; <time datetime="2026-06-01">Jun 2026</time></span>
+              <span class="credential-title">JavaScript: Enhancing the DOM</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/jiaxun-zhong-3b4570fa-56b7-4472-b8d4-9d3abe34366b-certificate.pdf" aria-label="Open PDF for MongoDB Aggregation">
+              <span class="credential-preview"><img src="certification/previews/mongodb-aggregation.webp" alt="" width="1056" height="817" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">MongoDB &middot; <time datetime="2026-02-12">Feb 2026</time></span>
+              <span class="credential-title">MongoDB Aggregation</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/jiaxun-zhong-db9e8477-db93-4d15-8f02-d37980b0054d-certificate.pdf" aria-label="Open PDF for MongoDB Indexes">
+              <span class="credential-preview"><img src="certification/previews/mongodb-indexes.webp" alt="" width="1056" height="817" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">MongoDB &middot; <time datetime="2026-02-12">Feb 2026</time></span>
+              <span class="credential-title">MongoDB Indexes</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/jiaxun-zhong-9ae8fbfa-4546-449b-892f-4d82e948d1f4-certificate.pdf" aria-label="Open PDF for MongoDB CRUD Operations in Python">
+              <span class="credential-preview"><img src="certification/previews/mongodb-crud-operations-in-python.webp" alt="" width="1056" height="817" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">MongoDB &middot; <time datetime="2026-02-07">Feb 2026</time></span>
+              <span class="credential-title">MongoDB CRUD Operations in Python</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/jiaxun-zhong-a6f5deee-1ddc-4c3a-be98-4fe443ce5d63-certificate.pdf" aria-label="Open PDF for MongoDB CRUD Operations: Modifying Query Results">
+              <span class="credential-preview"><img src="certification/previews/mongodb-crud-operations-modifying-query-results.webp" alt="" width="1056" height="817" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">MongoDB &middot; <time datetime="2026-02-07">Feb 2026</time></span>
+              <span class="credential-title">MongoDB CRUD Operations: Modifying Query Results</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/jiaxun-zhong-232ae145-b850-490c-b51b-f6d9a3527447-certificate.pdf" aria-label="Open PDF for Connecting to MongoDB in Python">
+              <span class="credential-preview"><img src="certification/previews/connecting-to-mongodb-in-python.webp" alt="" width="1056" height="817" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">MongoDB &middot; <time datetime="2026-02-01">Feb 2026</time></span>
+              <span class="credential-title">Connecting to MongoDB in Python</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/jiaxun-zhong-82281711-8eea-42df-bcd1-6f26a84de81e-certificate.pdf" aria-label="Open PDF for MongoDB CRUD Operations: Replace and Delete Documents">
+              <span class="credential-preview"><img src="certification/previews/mongodb-crud-operations-replace-and-delete-documents.webp" alt="" width="1056" height="817" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">MongoDB &middot; <time datetime="2026-02-01">Feb 2026</time></span>
+              <span class="credential-title">MongoDB CRUD Operations: Replace and Delete Documents</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/jiaxun-zhong-c0ab6612-4c85-412f-bf31-58006154d312-certificate.pdf" aria-label="Open PDF for MongoDB and the Document Model">
+              <span class="credential-preview"><img src="certification/previews/mongodb-and-the-document-model.webp" alt="" width="1056" height="817" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">MongoDB &middot; <time datetime="2026-01-17">Jan 2026</time></span>
+              <span class="credential-title">MongoDB and the Document Model</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/CertificateOfCompletion_Python%20for%20Data%20Visualization.pdf" aria-label="Open PDF for Python for Data Visualization">
+              <span class="credential-preview"><img src="certification/previews/python-for-data-visualization.webp" alt="" width="1056" height="816" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">LinkedIn Learning &middot; <time datetime="2026-01-08">Jan 2026</time></span>
+              <span class="credential-title">Python for Data Visualization</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/jiaxun-zhong-73b07bfc-034d-417e-8092-d0273f53f547-certificate.pdf" aria-label="Open PDF for Connecting to a MongoDB Database Using the MongoDB Shell">
+              <span class="credential-preview"><img src="certification/previews/connecting-to-a-mongodb-database-using-the-mongodb-shell.webp" alt="" width="1056" height="817" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">MongoDB &middot; <time datetime="2026-01-03">Jan 2026</time></span>
+              <span class="credential-title">Connecting to a MongoDB Database Using the MongoDB Shell</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/jiaxun-zhong-ff50e318-1ac3-4d21-9812-613abbc1e43b-certificate.pdf" aria-label="Open PDF for Getting Started with MongoDB Atlas">
+              <span class="credential-preview"><img src="certification/previews/getting-started-with-mongodb-atlas.webp" alt="" width="1056" height="817" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">MongoDB &middot; <time datetime="2026-01-03">Jan 2026</time></span>
+              <span class="credential-title">Getting Started with MongoDB Atlas</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/CertificateOfCompletion_What%20Is%20Scrum.pdf" aria-label="Open PDF for What Is Scrum?">
+              <span class="credential-preview"><img src="certification/previews/what-is-scrum.webp" alt="" width="1056" height="816" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">LinkedIn Learning &middot; <time datetime="2025-11-25">Nov 2025</time></span>
+              <span class="credential-title">What Is Scrum?</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/CertificateOfCompletion_Agile%20Foundations.pdf" aria-label="Open PDF for Agile Foundations">
+              <span class="credential-preview"><img src="certification/previews/agile-foundations.webp" alt="" width="1056" height="816" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">LinkedIn Learning &middot; <time datetime="2025-11-24">Nov 2025</time></span>
+              <span class="credential-title">Agile Foundations</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+          <li class="credential-slide">
+            <a class="credential-entry" href="certification/CertificateOfCompletion_Project%20Management%20Foundations%20Requirements.pdf" aria-label="Open PDF for Project Management Foundations: Requirements">
+              <span class="credential-preview"><img src="certification/previews/project-management-foundations-requirements.webp" alt="" width="1056" height="816" loading="lazy" decoding="async"></span>
+              <span class="credential-meta">LinkedIn Learning &middot; <time datetime="2025-10-28">Oct 2025</time></span>
+              <span class="credential-title">Project Management Foundations: Requirements</span>
+              <span class="credential-open">Open PDF</span>
+            </a>
+          </li>
+        </ol>
+        <div class="credential-controls" hidden>
+          <div class="credential-paging" role="group" aria-label="Browse certificates">
+            <button type="button" data-page="previous" aria-controls="credential-track">Previous</button>
+            <span class="credential-position" role="status" aria-atomic="true">1 / 24</span>
+            <button type="button" data-page="next" aria-controls="credential-track">Next</button>
           </div>
-          <span class="plate-arrow" aria-hidden="true">↗</span>
+          <label class="credential-size">Frame size
+            <input type="range" min="55" max="100" step="5" value="75" aria-controls="credential-track" aria-valuetext="75%">
+          </label>
         </div>
-      </a>
-
-      <a class="cert-plate" href="projects.html?category=certifications" style="--accent:#FCDDEC;--glow:#8D366D">
-        <div class="plate-glow" aria-hidden="true"></div>
-        <svg class="plate-arc" viewBox="0 0 160 160" fill="none" aria-hidden="true">
-          <circle cx="136" cy="24" r="92" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-          <circle cx="136" cy="24" r="64" stroke="currentColor" stroke-opacity="0.12" stroke-width="0.8" stroke-dasharray="4 6"/>
-        </svg>
-        <span class="plate-num">02&nbsp;&nbsp;//&nbsp;&nbsp;CREDENTIAL 02</span>
-        <div class="plate-foot">
-          <div>
-            <h3>Certificate 02</h3>
-            <p>Issuing Organisation · Year</p>
-          </div>
-          <span class="plate-arrow" aria-hidden="true">↗</span>
-        </div>
-      </a>
-
-      <a class="cert-plate" href="projects.html?category=certifications" style="--accent:#9BB8FF;--glow:#2F4E8A">
-        <div class="plate-glow" aria-hidden="true"></div>
-        <svg class="plate-arc" viewBox="0 0 160 160" fill="none" aria-hidden="true">
-          <circle cx="136" cy="24" r="92" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-          <circle cx="136" cy="24" r="64" stroke="currentColor" stroke-opacity="0.12" stroke-width="0.8" stroke-dasharray="4 6"/>
-        </svg>
-        <span class="plate-num">03&nbsp;&nbsp;//&nbsp;&nbsp;CREDENTIAL 03</span>
-        <div class="plate-foot">
-          <div>
-            <h3>Certificate 03</h3>
-            <p>Issuing Organisation · Year</p>
-          </div>
-          <span class="plate-arrow" aria-hidden="true">↗</span>
-        </div>
-      </a>
-    </div>
-  </section>
+      </div>
+    </section>
 </main>
 
 <script src="nav.js"></script>
+<script src="certification-gallery.js"></script>
 <script>
 (() => {
   requestAnimationFrame(() => document.body.classList.remove('intro'));
