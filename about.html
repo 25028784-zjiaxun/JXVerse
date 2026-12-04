@@ -6,13 +6,13 @@
 <title>JXverse — About</title>
 <meta name="description" content="About Zhong Jiaxun — Year 2 IT student at Republic Polytechnic specialising in Full Stack Development.">
 <meta name="theme-color" content="#180D24">
-<link rel="icon" href="favicon.svg?v=orbit" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=orbit-clear" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700&family=Space+Grotesk:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="about.css">
-<link rel="stylesheet" href="certification-gallery.css">
+<link rel="stylesheet" href="certification-gallery.css?v=single">
 </head>
 <body class="intro">
 
@@ -73,83 +73,44 @@
     </div>
   </nav>
 
-  <a class="brand" href="index.html"><img src="favicon.svg" alt=""><span>JXverse</span></a>
+  <a class="brand" href="index.html"><img src="favicon.svg?v=orbit-clear" alt=""><span>JXverse</span></a>
 </header>
 
 <main class="about-page">
   <!-- Band 1: Cosmic Saturn-ringed portrait planet + warm About Me -->
   <section class="hero-band" aria-label="About Me">
-    <div class="portrait-portal">
-      <div class="portal-corona" aria-hidden="true"></div>
-      <svg class="ring-back" viewBox="0 0 446 396" fill="none" aria-hidden="true">
-        <ellipse cx="223" cy="198" rx="218" ry="64" transform="rotate(-17 223 198)" stroke="#B6B7FC" stroke-opacity="0.34" stroke-width="1.3"/>
-        <ellipse cx="223" cy="198" rx="192" ry="52" transform="rotate(-17 223 198)" stroke="#FCDDEC" stroke-opacity="0.22" stroke-width="1"/>
-      </svg>
+    <figure class="certificate-portrait">
+      <div class="portrait-portal">
+        <div class="portal-corona" aria-hidden="true"></div>
+        <svg class="ring-back" viewBox="0 0 446 396" fill="none" aria-hidden="true">
+          <ellipse cx="223" cy="198" rx="218" ry="64" transform="rotate(-17 223 198)" stroke="#B6B7FC" stroke-opacity="0.34" stroke-width="1.3"/>
+          <ellipse cx="223" cy="198" rx="192" ry="52" transform="rotate(-17 223 198)" stroke="#FCDDEC" stroke-opacity="0.22" stroke-width="1"/>
+        </svg>
 
-      <div class="orb-sphere">
-        <div class="orb-light" aria-hidden="true"></div>
-        <img class="orb-photo" src="img/about/portrait.png" alt="Portrait of Zhong Jiaxun" draggable="false">
-        <div class="orb-rim" aria-hidden="true"></div>
-      </div>
+        <div class="orb-sphere">
+          <div class="orb-light" aria-hidden="true"></div>
+          <img class="orb-photo" src="img/about/portrait.png" alt="Portrait of Zhong Jiaxun" draggable="false">
+          <div class="orb-rim" aria-hidden="true"></div>
+        </div>
 
-      <svg class="ring-front" viewBox="0 0 446 396" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="rfGrad" x1="22" y1="258" x2="424" y2="138" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#B6B7FC" stop-opacity="0"/>
-            <stop offset="0.38" stop-color="#FCDDEC" stop-opacity="0.95"/>
-            <stop offset="0.74" stop-color="#B6B7FC" stop-opacity="0.8"/>
-            <stop offset="1" stop-color="#B2468D" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path d="M22 258C98 292 262 256 424 138" stroke="url(#rfGrad)" stroke-width="2.2" stroke-linecap="round"/>
-        <g id="orbitMoon">
-          <circle cx="394" cy="158" r="11" fill="#FCDDEC" fill-opacity="0.34"/>
-          <circle cx="394" cy="158" r="5" fill="#FFFFFF"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="hero-copy">
-      <div class="band-meta">
-        <span class="mono-tag">01&nbsp;&nbsp;//&nbsp;&nbsp;ABOUT ME&nbsp;&nbsp;·&nbsp;&nbsp;1.3521° N, 103.8198° E</span>
-        <span class="mono-tag pink">OPEN TO INTERNSHIP</span>
+        <svg class="ring-front" viewBox="0 0 446 396" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="rfGrad" x1="22" y1="258" x2="424" y2="138" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#B6B7FC" stop-opacity="0"/>
+              <stop offset="0.38" stop-color="#FCDDEC" stop-opacity="0.95"/>
+              <stop offset="0.74" stop-color="#B6B7FC" stop-opacity="0.8"/>
+              <stop offset="1" stop-color="#B2468D" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M22 258C98 292 262 256 424 138" stroke="url(#rfGrad)" stroke-width="2.2" stroke-linecap="round"/>
+          <g id="orbitMoon">
+            <circle cx="394" cy="158" r="11" fill="#FCDDEC" fill-opacity="0.34"/>
+            <circle cx="394" cy="158" r="5" fill="#FFFFFF"/>
+          </g>
+        </svg>
       </div>
-      <h1 class="hero-name">
-        <span class="hi">Hi!&nbsp;&nbsp;I'm</span>
-        <span class="name">Zhong Jiaxun</span>
-      </h1>
-      <p class="hero-role">Year 2 IT · Republic Polytechnic · Full Stack Development</p>
-      <p class="hero-bio">With foundational skills in JavaScript, Python, and MySQL, I enjoy building practical web features and testing applications. Outside of coding, I love animals and drawing — currently seeking a software or web development internship.</p>
-    </div>
-  </section>
-
-  <!-- Band 2: Open 4-column cosmic Skills constellation -->
-  <section class="band skills-band" aria-label="Skills and Capabilities">
-    <div class="horizon" aria-hidden="true"></div>
-    <div class="band-meta">
-      <h2 class="mono-tag">02&nbsp;&nbsp;//&nbsp;&nbsp;SKILLS &amp; CAPABILITIES</h2>
-      <span class="band-sub">Full Stack · DevOps · Visual Design</span>
-    </div>
-
-    <div class="skills-grid">
-      <div class="skill-col" style="--dot:#B6B7FC">
-        <h3><i aria-hidden="true"></i>Programming &amp; DB</h3>
-        <p>JavaScript · Python<br>MySQL · MongoDB</p>
-      </div>
-      <div class="skill-col" style="--dot:#FCDDEC">
-        <h3><i aria-hidden="true"></i>Web &amp; Tools</h3>
-        <p>Node.js · Express.js · HTTP<br>SonarQube · DevOps · Scrum</p>
-      </div>
-      <div class="skill-col" style="--dot:#9BB8FF">
-        <h3><i aria-hidden="true"></i>Design</h3>
-        <p>Adobe Illustrator · Photoshop<br>Figma (Basic)</p>
-      </div>
-      <div class="skill-col" style="--dot:#E6A8D4">
-        <h3><i aria-hidden="true"></i>Core &amp; Languages</h3>
-        <p>Teamwork · Communication<br>Chinese (Native) · English</p>
-      </div>
-    </div>
-  </section>
+      <figcaption>Zhong Jiaxun &middot; 1.3521&deg; N, 103.8198&deg; E</figcaption>
+    </figure>
 
     <section class="credential-section" id="certifications" aria-labelledby="credential-heading">
       <h2 id="credential-heading">Certifications</h2>
@@ -350,9 +311,9 @@
         </ol>
         <div class="credential-controls" hidden>
           <div class="credential-paging" role="group" aria-label="Browse certificates">
-            <button type="button" data-page="previous" aria-controls="credential-track">Previous</button>
+            <button type="button" data-page="previous" aria-label="Previous certificate" aria-controls="credential-track">Prev</button>
             <span class="credential-position" role="status" aria-atomic="true">1 / 24</span>
-            <button type="button" data-page="next" aria-controls="credential-track">Next</button>
+            <button type="button" data-page="next" aria-label="Next certificate" aria-controls="credential-track">Next</button>
           </div>
           <label class="credential-size">Frame size
             <input type="range" min="55" max="100" step="5" value="75" aria-controls="credential-track" aria-valuetext="75%">
@@ -360,10 +321,52 @@
         </div>
       </div>
     </section>
+
+    <div class="hero-copy">
+      <div class="band-meta">
+        <span class="mono-tag">01&nbsp;&nbsp;//&nbsp;&nbsp;ABOUT ME</span>
+        <span class="mono-tag pink">OPEN TO INTERNSHIP</span>
+      </div>
+      <h1 class="hero-name">
+        <span class="hi">Hi!&nbsp;&nbsp;I'm</span>
+        <span class="name">Zhong Jiaxun</span>
+      </h1>
+      <p class="hero-role">Year 2 IT · Republic Polytechnic · Full Stack Development</p>
+      <p class="hero-bio">With foundational skills in JavaScript, Python, and MySQL, I enjoy building practical web features and testing applications. Outside of coding, I love animals and drawing — currently seeking a software or web development internship.</p>
+    </div>
+  </section>
+
+  <!-- Band 2: Open 4-column cosmic Skills constellation -->
+  <section class="band skills-band" aria-label="Skills and Capabilities">
+    <div class="horizon" aria-hidden="true"></div>
+    <div class="band-meta">
+      <h2 class="mono-tag">02&nbsp;&nbsp;//&nbsp;&nbsp;SKILLS &amp; CAPABILITIES</h2>
+      <span class="band-sub">Full Stack · DevOps · Visual Design</span>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-col" style="--dot:#B6B7FC">
+        <h3><i aria-hidden="true"></i>Programming &amp; DB</h3>
+        <p>JavaScript · Python<br>MySQL · MongoDB</p>
+      </div>
+      <div class="skill-col" style="--dot:#FCDDEC">
+        <h3><i aria-hidden="true"></i>Web &amp; Tools</h3>
+        <p>Node.js · Express.js · HTTP<br>SonarQube · DevOps · Scrum</p>
+      </div>
+      <div class="skill-col" style="--dot:#9BB8FF">
+        <h3><i aria-hidden="true"></i>Design</h3>
+        <p>Adobe Illustrator · Photoshop<br>Figma (Basic)</p>
+      </div>
+      <div class="skill-col" style="--dot:#E6A8D4">
+        <h3><i aria-hidden="true"></i>Core &amp; Languages</h3>
+        <p>Teamwork · Communication<br>Chinese (Native) · English</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <script src="nav.js"></script>
-<script src="certification-gallery.js"></script>
+<script src="certification-gallery.js?v=single"></script>
 <script>
 (() => {
   requestAnimationFrame(() => document.body.classList.remove('intro'));
