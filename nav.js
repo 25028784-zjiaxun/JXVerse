@@ -1,47 +1,43 @@
-/* Shared expanding pill navigation behaviour across JXverse pages */
+/* Shared Top Navigation interaction (mobile menu + Projects dropdown) */
 (() => {
-  const pill = document.getElementById('jxPill');
-  const toggle = document.getElementById('jxDots');
-  const contactBtn = document.getElementById('jxContactBtn');
-  const contactPop = document.getElementById('jxContactPop');
-  if (!pill || !toggle) return;
+  const nav = document.querySelector('.top-nav');
+  if (!nav) return;
 
-  const setOpen = (open) => {
-    pill.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    if (!open && contactPop) contactPop.hidden = true;
+  const toggle = nav.querySelector('.nav-toggle');
+  const dropItem = nav.querySelector('.nav-item-drop');
+  const dropTrigger = dropItem?.querySelector('.nav-link');
+
+  const setMenuOpen = (open) => {
+    nav.classList.toggle('menu-open', open);
+    toggle?.setAttribute('aria-expanded', String(open));
   };
 
-  toggle.addEventListener('click', (e) => {
+  toggle?.addEventListener('click', (e) => {
     e.stopPropagation();
-    setOpen(!pill.classList.contains('open'));
+    setMenuOpen(!nav.classList.contains('menu-open'));
   });
 
-  if (contactBtn && contactPop) {
-    contactBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      contactPop.hidden = !contactPop.hidden;
+  if (dropItem && dropTrigger) {
+    dropTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        dropItem.classList.add('is-open');
+        dropItem.querySelector('.nav-dropdown a')?.focus();
+      }
     });
   }
 
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.jx-nav')) {
-      setOpen(false);
-    } else if (contactPop && !contactPop.hidden && !e.target.closest('#jxContactBtn') && !e.target.closest('#jxContactPop')) {
-      contactPop.hidden = true;
+    if (!e.target.closest('.top-nav')) {
+      setMenuOpen(false);
+      dropItem?.classList.remove('is-open');
     }
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (contactPop && !contactPop.hidden) {
-        contactPop.hidden = true;
-        return;
-      }
-      if (pill.classList.contains('open')) {
-        setOpen(false);
-      }
+      setMenuOpen(false);
+      dropItem?.classList.remove('is-open');
     }
   });
 })();

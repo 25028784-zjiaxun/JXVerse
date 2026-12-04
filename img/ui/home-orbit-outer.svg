@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="590" height="214" viewBox="0 0 590 214" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_0_39" fill="white">
+<path d="M590 107C590 166.094 457.924 214 295 214C132.076 214 0 166.094 0 107C0 47.9055 132.076 0 295 0C457.924 0 590 47.9055 590 107Z"/>
+</mask>
+<ellipse id="Orbit Ring Outer" cx="295" cy="107" rx="295" ry="107" stroke-width="3" stroke="#B6B7FC" stroke-opacity="0.42" mask="url(#stroke0_0_39)"/>
+</svg>

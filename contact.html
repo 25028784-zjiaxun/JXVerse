@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JXverse — Contact</title>
+<meta name="description" content="Contact Zhong Jiaxun — Available for Full Stack or Web Development internships in Singapore.">
+<meta name="theme-color" content="#180D24">
+<link rel="icon" href="favicon.svg?v=orbit-clear" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+<div class="cosmic-backdrop" aria-hidden="true">
+  <img src="img/ui/cosmic-backdrop.svg" alt="">
+</div>
+
+<header class="top-nav">
+  <div class="top-nav-inner">
+    <a class="nav-brand" href="index.html">
+      <span class="nav-logo-mark" aria-hidden="true"><span></span></span>
+      <span>JXverse</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item-drop">
+          <a class="nav-link" href="projects.html">Projects ▾</a>
+          <div class="nav-dropdown" role="menu">
+            <a href="projects.html" role="menuitem">All Categories</a>
+            <div class="drop-divider" aria-hidden="true"></div>
+            <a href="projects.html?category=development" role="menuitem">Web &amp; App Development</a>
+            <a href="projects.html?category=devops" role="menuitem">DevOps &amp; Chatbot</a>
+            <a href="projects.html?category=design" role="menuitem">UI/UX &amp; Web Design</a>
+            <a href="projects.html?category=volunteer" role="menuitem">Volunteer &amp; Community</a>
+            <a href="projects.html?category=certifications" role="menuitem">Certifications</a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link is-active" href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="contact-page">
+  <!-- Left Column: Reach Me + Social Links -->
+  <section class="reach-col" aria-label="Reach Me">
+    <h1 class="col-title">Reach Me</h1>
+
+    <div class="glass-card reach-panel">
+      <div class="status-pill">
+        <span class="dot" aria-hidden="true">●</span>
+        <span>AVAILABLE FOR INTERNSHIP</span>
+      </div>
+
+      <h2 class="reach-headline">Let's Build Something Together</h2>
+
+      <p class="reach-copy">
+        I'm currently seeking a Full Stack or Web Development internship in Singapore. Whether you have an opportunity, project feedback, or just want to connect — drop a message!
+      </p>
+
+      <dl class="contact-details">
+        <div class="detail-item">
+          <dt>EMAIL (WORKING ACCOUNT)</dt>
+          <dd><a href="mailto:zhong.jiaxun@example.com">zhong.jiaxun@example.com</a></dd>
+        </div>
+        <div class="detail-item">
+          <dt>LOCATION</dt>
+          <dd>Singapore · Republic Polytechnic</dd>
+        </div>
+        <div class="detail-item">
+          <dt>LANGUAGES</dt>
+          <dd>English · Chinese (Native)</dd>
+        </div>
+        <div class="detail-item">
+          <dt>RESPONSE TIME</dt>
+          <dd>Usually replies within 24 hours</dd>
+        </div>
+      </dl>
+
+      <a class="resume-btn" id="resumeBtn" href="resume.pdf" download>Download Resume (PDF) ↓</a>
+    </div>
+
+    <div class="social-grid" aria-label="Social Links">
+      <a class="glass-card social-card tone-lavender" href="https://github.com/25028784-zjiaxun" target="_blank" rel="noopener">
+        <span class="social-badge" aria-hidden="true">GH</span>
+        <strong>GitHub</strong>
+        <span class="social-sub">Code ↗</span>
+      </a>
+
+      <a class="glass-card social-card tone-blue" href="https://www.linkedin.com" target="_blank" rel="noopener">
+        <span class="social-badge" aria-hidden="true">in</span>
+        <strong>LinkedIn</strong>
+        <span class="social-sub">Profile ↗</span>
+      </a>
+
+      <a class="glass-card social-card tone-pink" href="mailto:zhong.jiaxun@example.com">
+        <span class="social-badge" aria-hidden="true">@</span>
+        <strong>Email</strong>
+        <span class="social-sub">Direct ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Right Column: Send a Message Form -->
+  <section class="form-col" aria-label="Send a Message">
+    <h2 class="col-title">Send a Message</h2>
+
+    <form class="glass-card form-panel" id="contactForm" novalidate>
+      <div class="form-row-2">
+        <div class="field">
+          <label for="cName">Your Name <span class="req">*</span></label>
+          <input id="cName" name="name" type="text" required autocomplete="name" placeholder="e.g. Jane Tan">
+        </div>
+
+        <div class="field">
+          <label for="cEmail">Email Address <span class="req">*</span></label>
+          <input id="cEmail" name="email" type="email" required autocomplete="email" placeholder="e.g. jane@company.com">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cSubject">Subject <span class="req">*</span></label>
+        <input id="cSubject" name="subject" type="text" required placeholder="Internship Opportunity / Project Collaboration">
+      </div>
+
+      <div class="field field-grow">
+        <label for="cMessage">Message <span class="req">*</span></label>
+        <textarea id="cMessage" name="message" required placeholder="Share details about your role, timeline, or project idea..."></textarea>
+      </div>
+
+      <div class="submit-row">
+        <p class="form-hint" id="formStatus" role="status" aria-live="polite">
+          Form submits directly to working email (EmailJS / Formspree)
+        </p>
+        <button class="send-btn" type="submit">Send Message →</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script src="nav.js"></script>
+<script>
+(() => {
+  const CONTACT_EMAIL = 'zhong.jiaxun@example.com';
+  const FORMSPREE_ENDPOINT = ''; // Paste your Formspree endpoint URL here when ready
+
+  const form = document.getElementById('contactForm');
+  const statusEl = document.getElementById('formStatus');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const subject = form.subject.value.trim();
+    const message = form.message.value.trim();
+
+    if (!name || !email || !subject || !message) {
+      statusEl.textContent = 'Please complete all required fields marked with *.';
+      statusEl.className = 'form-hint is-error';
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      statusEl.textContent = 'Please enter a valid email address.';
+      statusEl.className = 'form-hint is-error';
+      form.email.focus();
+      return;
+    }
+
+    if (FORMSPREE_ENDPOINT) {
+      try {
+        statusEl.textContent = 'Sending message...';
+        statusEl.className = 'form-hint';
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ name, email, subject, message }),
+        });
+        if (!res.ok) throw new Error('Request failed');
+        form.reset();
+        statusEl.textContent = 'Message sent! Thank you — I will reply within 24 hours.';
+        statusEl.className = 'form-hint is-success';
+        return;
+      } catch {
+        statusEl.textContent = 'Could not send directly. Opening your email client instead...';
+        statusEl.className = 'form-hint is-error';
+      }
+    }
+
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    const mailto = `mailto:${encodeURIComponent(CONTACT_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+    statusEl.textContent = 'Ready to send via your email client — thank you for reaching out!';
+    statusEl.className = 'form-hint is-success';
+  });
+})();
+</script>
+</body>
+</html>

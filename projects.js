@@ -39,7 +39,6 @@ const CATEGORIES = [
     id: "development",
     short: "Web & App",
     title: "Web & App\nDevelopment",
-    bgLines: ["Web &", "App Development"],
     color: "linear-gradient(180deg, #FFFFFF 0%, #DEFAD6 53%, #205350 100%)",
     accent: "#12520C",
     ink: "#FFFFFF",
@@ -93,7 +92,6 @@ const CATEGORIES = [
     id: "devops",
     short: "DevOps & Chatbot",
     title: "DevOps &\nChatbot",
-    bgLines: ["DevOps &", "Chatbot"],
     color: "linear-gradient(180deg, #FFFFFF 0%, #A4B2BB 53%, #1A3D53 100%)",
     accent: "#112144",
     ink: "#FFFFFF",
@@ -143,7 +141,6 @@ const CATEGORIES = [
     id: "design",
     short: "UI/UX & Web",
     title: "UI/UX &\nWeb Design",
-    bgLines: ["UI/UX &", "Web Design"],
     color: "linear-gradient(180deg, #FDF6EC 0%, #F4EBDD 38%, #C8D2BC 62%, #8FA587 78%, #5F7A5A 90%, #3E5A3A 100%)",
     accent: "#1E4628",
     ink: "#FFFFFF",
@@ -192,7 +189,6 @@ const CATEGORIES = [
     id: "volunteer",
     short: "Volunteer",
     title: "VOLUNTEER",
-    bgLines: ["VOLUNTEER", "& COMMUNITY"],
     color: "linear-gradient(180deg, #DAF1EE 0%, #1B3F12 100%)",
     accent: "#1E4527",
     ink: "#FFFFFF",
@@ -241,7 +237,6 @@ const CATEGORIES = [
     id: "certifications",
     short: "Certifications",
     title: "Certifications",
-    bgLines: ["CERTIFICATIONS", "& CREDENTIALS"],
     color: "linear-gradient(180deg, #F6EEFB 0%, #C9C7ED 48%, #3A2357 100%)",
     accent: "#3A2357",
     ink: "#FFFFFF",
@@ -289,9 +284,8 @@ const CATEGORIES = [
   const captionEl = document.getElementById('caption');
   const hintEl = document.getElementById('hint');
   const bar = document.getElementById('bar');
-  const bigword = document.querySelector('.bigword span');
-  const bwLine1 = document.getElementById('bwLine1');
-  const bwLine2 = document.getElementById('bwLine2');
+  const bigword = document.getElementById('bigword');
+  const pageSub = document.getElementById('pageSub');
   const backBtn = document.getElementById('backBtn');
   const projectsLink = document.getElementById('jxProjectsLink');
   const catTabs = document.getElementById('catTabs');
@@ -457,15 +451,15 @@ const CATEGORIES = [
 
     if (isMain) {
       document.title = 'JXverse — Projects';
-      bwLine1.textContent = 'PROJECTS';
-      bwLine2.textContent = '&ACTIVITIES';
+      bigword.textContent = 'CATEGORIES';
+      pageSub.textContent = 'PROJECTS & ACTIVITIES  ·  SELECT A SECTOR TO EXPLORE';
       hintEl.textContent = canHover ? 'Scroll or drag ← → · click centre card to open' : 'Swipe ← → · tap centre card to open';
       items = CATEGORIES;
     } else {
       const cleanName = cat.title.replace(/\n/g, ' ');
       document.title = `JXverse — ${cleanName}`;
-      bwLine1.textContent = cat.bgLines[0];
-      bwLine2.textContent = cat.bgLines[1] || '';
+      bigword.textContent = cat.short.toUpperCase();
+      pageSub.textContent = 'CLICK ANY PROJECT FOR FULL CASE STUDY & DEMO';
       hintEl.textContent = canHover ? 'Scroll or drag ← → · hover a card to flip' : 'Swipe ← → · tap a card to flip';
       items = cat.projects.slice(0, 4);
     }
@@ -630,8 +624,8 @@ const CATEGORIES = [
     if (e.key === 'ArrowRight') scrollToCard(Math.min(N - 1, Math.round(pos) + 1));
     if (e.key === 'ArrowLeft') scrollToCard(Math.max(0, Math.round(pos) - 1));
     if (e.key === 'Escape' && activeCatId) {
-      const pill = document.getElementById('jxPill');
-      if (!pill || !pill.classList.contains('open')) navigateTo('', true);
+      const nav = document.querySelector('.top-nav');
+      if (!nav || !nav.classList.contains('menu-open')) navigateTo('', true);
     }
   });
 
@@ -640,7 +634,7 @@ const CATEGORIES = [
   const spacingNow = () => Math.max((cards[0]?.el.offsetWidth || 260) * 1.08, window.innerWidth * 0.3);
 
   pin.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || e.target.closest('.more, .btn, .jx-nav, .back-pill, .cat-tabs, a, button')) return;
+    if (e.button !== 0 || e.target.closest('.more, .top-nav, .back-pill, .cat-tabs, a, button')) return;
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, start: target, lastX: e.clientX, lastT: performance.now(), v: 0, active: false };
     dragged = false;
   });
@@ -737,8 +731,6 @@ const CATEGORIES = [
           : `${curItem.title}${curItem.tag ? ` · ${curItem.tag}` : ''}`;
       }
     }
-    bigword.style.transform = `translateX(${(0.5 - pos / Math.max(1, N - 1)) * 30}%)`;
-
     checkProximity();
     requestAnimationFrame(render);
   };
